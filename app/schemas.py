@@ -1,5 +1,5 @@
-
-from datetime import datetime
+from datetime import date, datetime
+from decimal import Decimal
 
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -28,3 +28,29 @@ class CarResponse(CarBase):
 
     model_config = ConfigDict(from_attributes=True)
 
+
+class FuelBase(BaseModel):
+    car_id: int = Field(gt=0)
+    date: date
+    liters: Decimal = Field(
+        gt=0, max_digits=8, decimal_places=2
+    )
+    price_per_liter: Decimal = Field(
+        gt=0, max_digits=10, decimal_places=2
+    )
+    mileage: int = Field(ge=0)
+    full_tank: bool = True
+
+
+class FuelCreate(FuelBase):
+    pass
+
+
+class FuelUpdate(FuelBase):
+    pass
+
+
+class FuelResponse(FuelBase):
+    id: int
+
+    model_config = ConfigDict(from_attributes=True)
