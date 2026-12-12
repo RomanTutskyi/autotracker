@@ -1,11 +1,12 @@
 
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI
+from fastapi import Depends, FastAPI
 
 from app import models
 from app.config import settings
 from app.database import Base, engine
+from app.security import verify_api_key
 
 
 @asynccontextmanager
@@ -33,4 +34,16 @@ def root():
         "name": settings.app_name,
         "message": "Welcome to AutoTracker!",
         "status": "running",
+    }
+
+
+@app.get(
+    "/auth/check",
+    tags=["Authentication"],
+    dependencies=[Depends(verify_api_key)],
+)
+def check_authentication():
+    return {
+        "authenticated": True,
+        "message": "API key is valid",
     }
