@@ -5,6 +5,25 @@ All notable changes to AutoTracker will be documented in this file.
 
 The project follows Semantic Versioning.
 
+## [0.4.0] - Web Interface Release
+
+### Added
+
+- Responsive dark-themed web dashboard.
+- Ukrainian-language interface.
+- Complete frontend integration with REST API.
+- CRUD forms for vehicles, fuel and maintenance records.
+- Live expense and fuel consumption statistics.
+- Vehicle filtering and maintenance reminders.
+- NBU currency converter.
+- API authentication and error handling.
+
+### Security
+
+- Password-style API key input.
+- API keys stored only in active page memory.
+- Safe rendering of user-provided text.
+
 ## [0.3.0] - Security and Monitoring
 
 ### Added

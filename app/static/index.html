@@ -1,0 +1,226 @@
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoTracker</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="/static/app.js" defer></script>
+</head>
+<body>
+
+<aside class="sidebar">
+    <div class="logo">
+        <div class="logo-icon">AT</div>
+        <div>
+            <h2>AutoTracker</h2>
+            <small>Vehicle Management</small>
+        </div>
+    </div>
+
+    <div class="menu-label">КЕРУВАННЯ</div>
+
+    <nav id="navigation">
+        <button class="nav-item active" data-page="dashboard">▦ Огляд</button>
+        <button class="nav-item" data-page="cars">◈ Автомобілі</button>
+        <button class="nav-item" data-page="fuel">◉ Заправки</button>
+        <button class="nav-item" data-page="maintenance">⚙ Обслуговування</button>
+        <button class="nav-item" data-page="reminders">♧ Нагадування</button>
+        <button class="nav-item" data-page="currency">₴ Конвертер валют</button>
+    </nav>
+
+    <div class="sidebar-footer">
+        <a href="/docs" target="_blank" rel="noopener">API документація ↗</a>
+        <span id="app-version">AutoTracker</span>
+    </div>
+</aside>
+
+<main class="main-content">
+    <header class="topbar">
+        <div>
+            <h1 id="page-title">Панель керування</h1>
+            <p class="muted">Усі витрати та обслуговування в одному місці</p>
+        </div>
+
+        <div class="actions">
+            <button id="refresh-button" class="secondary">Оновити</button>
+            <button id="auth-button" class="primary">Підключити API</button>
+        </div>
+    </header>
+
+    <div id="notification" role="status" hidden></div>
+
+    <section id="dashboard" class="page active">
+
+        <div class="toolbar">
+            <label for="dashboard-car">Автомобіль</label>
+            <select id="dashboard-car">
+                <option value="">Усі автомобілі</option>
+            </select>
+        </div>
+
+        <div class="stats-grid">
+            <article class="stat-card">
+                <span>Загальні витрати</span>
+                <h2 id="total-expenses">—</h2>
+                <small>Пальне та обслуговування</small>
+            </article>
+
+            <article class="stat-card">
+                <span>Витрата пального</span>
+                <h2 id="fuel-consumption">—</h2>
+                <small>Літрів на 100 км</small>
+            </article>
+
+            <article class="stat-card">
+                <span>Поточний пробіг</span>
+                <h2 id="current-mileage">—</h2>
+                <small>За вибраними автомобілями</small>
+            </article>
+
+            <article class="stat-card">
+                <span>Автомобілі</span>
+                <h2 id="cars-count">—</h2>
+                <small>Зареєстровано в системі</small>
+            </article>
+        </div>
+
+        <div class="dashboard-grid">
+            <article class="panel">
+                <h2>Структура витрат</h2>
+
+                <div class="expense-row">
+                    <span>Пальне</span>
+                    <strong id="fuel-expenses">—</strong>
+                </div>
+
+                <div class="track">
+                    <div id="fuel-bar" class="bar blue"></div>
+                </div>
+
+                <div class="expense-row">
+                    <span>Обслуговування</span>
+                    <strong id="maintenance-expenses">—</strong>
+                </div>
+
+                <div class="track">
+                    <div id="maintenance-bar" class="bar green"></div>
+                </div>
+            </article>
+
+            <article class="panel">
+                <h2>Нагадування про ТО</h2>
+                <div id="dashboard-reminders"></div>
+            </article>
+        </div>
+    </section>
+
+    <section id="cars" class="page">
+        <article class="panel">
+            <div class="panel-header">
+                <h2>Мої автомобілі</h2>
+                <button class="primary" data-add="cars">+ Додати автомобіль</button>
+            </div>
+            <div id="cars-list"></div>
+        </article>
+    </section>
+
+    <section id="fuel" class="page">
+        <article class="panel">
+            <div class="panel-header">
+                <h2>Історія заправок</h2>
+                <button class="primary" data-add="fuel">+ Додати заправку</button>
+            </div>
+            <div id="fuel-list"></div>
+        </article>
+    </section>
+
+    <section id="maintenance" class="page">
+        <article class="panel">
+            <div class="panel-header">
+                <h2>Технічне обслуговування</h2>
+                <button class="primary" data-add="maintenance">+ Додати запис</button>
+            </div>
+            <div id="maintenance-list"></div>
+        </article>
+    </section>
+
+    <section id="reminders" class="page">
+        <article class="panel">
+            <h2>Нагадування про обслуговування</h2>
+            <div id="reminders-list"></div>
+        </article>
+    </section>
+
+    <section id="currency" class="page">
+        <article class="panel">
+            <h2>Офіційні курси валют НБУ</h2>
+            <div id="currency-rates" class="rates-grid"></div>
+        </article>
+
+        <article class="panel">
+            <h2>Конвертер валют</h2>
+
+            <form id="currency-form">
+                <label for="amount">Сума у гривнях</label>
+                <input id="amount" type="number"
+                       min="0" max="1000000000"
+                       step="0.01" required>
+
+                <label for="currency-code">Валюта</label>
+                <select id="currency-code">
+                    <option value="USD">USD — Долар США</option>
+                    <option value="EUR">EUR — Євро</option>
+                </select>
+
+                <button class="primary" type="submit">
+                    Конвертувати
+                </button>
+            </form>
+
+            <div id="currency-result"></div>
+        </article>
+    </section>
+
+    <footer>AutoTracker — Vehicle Management System</footer>
+</main>
+
+<dialog id="auth-dialog">
+    <form id="auth-form">
+        <h2>Підключення до API</h2>
+        <p class="muted">Введіть ваш секретний API-ключ.</p>
+
+        <label for="api-key">API-ключ</label>
+        <input id="api-key" type="password"
+               autocomplete="off" required>
+
+        <div class="actions">
+            <button type="button" class="secondary" data-close="auth-dialog">
+                Скасувати
+            </button>
+            <button type="submit" class="primary">
+                Підключитися
+            </button>
+        </div>
+    </form>
+</dialog>
+
+<dialog id="record-dialog">
+    <form id="record-form">
+        <h2 id="record-title">Новий запис</h2>
+        <div id="record-fields"></div>
+
+        <div class="actions">
+            <button type="button" class="secondary" data-close="record-dialog">
+                Скасувати
+            </button>
+            <button type="submit" class="primary">
+                Зберегти
+            </button>
+        </div>
+    </form>
+</dialog>
+
+</body>
+</html>

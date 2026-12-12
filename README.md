@@ -1,7 +1,7 @@
 
 # AutoTracker
 
-![Version](https://img.shields.io/badge/version-0.3.0-blue)
+![Version](https://img.shields.io/badge/version-0.4.0-blue)
 ![Python](https://img.shields.io/badge/Python-3.14-blue)
 ![FastAPI](https://img.shields.io/badge/FastAPI-REST_API-green)
 ![Database](https://img.shields.io/badge/Database-SQLite-lightgrey)
@@ -10,7 +10,7 @@ AutoTracker is a Python-based application for tracking vehicle maintenance, fuel
 
 ## Current version
 
-0.3.0 - Security and Monitoring
+0.4.0 - Web Interface Release
 
 ## Implemented features
 
@@ -130,10 +130,26 @@ OpenAPI schema:
 
 http://127.0.0.1:8000/openapi.json
 
+## Web interface
+
+The application provides a responsive Ukrainian-language dashboard.
+
+Open http://127.0.0.1:8000/dashboard
+
+Features:
+
+- Vehicle, fuel and maintenance record management.
+- Expense, fuel consumption and mileage statistics.
+- Maintenance reminders.
+- NBU currency conversion.
+- API key authentication.
+
+The API key is stored only in the active page memory.
+
 ## Roadmap
 
-- Web-based user interface.
-- Frontend integration with REST API.
+
+
 - Automated testing.
 - Ubuntu Server deployment.
 - Nginx reverse proxy.

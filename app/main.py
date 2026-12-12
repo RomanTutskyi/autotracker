@@ -1,14 +1,15 @@
 
 from contextlib import asynccontextmanager
+from pathlib import Path
 
 from fastapi import Depends, FastAPI
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 
 from app import models
 from app.config import settings
 from app.database import Base, engine
-from app.middleware.request_logging import (
-    RequestLoggingMiddleware,
-)
+from app.middleware.request_logging import RequestLoggingMiddleware
 from app.routers import (
     cars,
     fuel,
@@ -19,6 +20,9 @@ from app.routers import (
     system,
 )
 from app.security import verify_api_key
+
+
+STATIC_DIR = Path(__file__).resolve().parent / "static"
 
 
 @asynccontextmanager
@@ -43,6 +47,13 @@ app = FastAPI(
 app.add_middleware(RequestLoggingMiddleware)
 
 
+app.mount(
+    "/static",
+    StaticFiles(directory=STATIC_DIR),
+    name="static",
+)
+
+
 app.include_router(cars.router)
 app.include_router(fuel.router)
 app.include_router(maintenance.router)
@@ -59,6 +70,11 @@ def root():
         "message": "Welcome to AutoTracker!",
         "status": "running",
     }
+
+
+@app.get("/dashboard", include_in_schema=False)
+def dashboard():
+    return FileResponse(STATIC_DIR / "index.html")
 
 
 @app.get(
