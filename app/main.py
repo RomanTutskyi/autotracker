@@ -12,6 +12,7 @@ from app.routers import (
     maintenance,
     statistics,
     reminders,
+    currency,
 )
 from app.security import verify_api_key
 
@@ -40,6 +41,7 @@ app.include_router(fuel.router)
 app.include_router(maintenance.router)
 app.include_router(statistics.router)
 app.include_router(reminders.router)
+app.include_router(currency.router)
 
 
 @app.get("/", tags=["System"])
