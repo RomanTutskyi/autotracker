@@ -5,30 +5,59 @@ All notable changes to AutoTracker will be documented in this file.
 
 The project follows Semantic Versioning.
 
-## [0.2.0] - 2026-12-12
+## [0.3.0] - Security and Monitoring
+
+### Added
+
+- Per-key API rate limiting.
+- Sliding-window rate limiting algorithm.
+- Configurable request limit of 60 requests per minute.
+- HTTP 429 Too Many Requests responses.
+- Retry-After response header.
+- Automatic access recovery after the rate limit window.
+- HTTP request logging middleware.
+- Request processing time measurement.
+- X-Process-Time response header.
+- Console and file-based access logging.
+- Automatic log rotation.
+
+### Security
+
+- SHA-256 hashing of API keys for rate limit tracking.
+- Thread-safe request counters.
+- Exclusion of sensitive authentication credentials from application access logs.
+- Exclusion of generated log files from version control.
+
+### Technical improvements
+
+- Centralized request monitoring.
+- Logging of HTTP methods, paths, client IP addresses and status codes.
+- Configurable log rotation with a 5 MB file size limit.
+- Public system endpoints remain accessible after rate limit exhaustion.
+
+## [0.2.0] - Core API Release
 
 ### Added
 
 - Vehicle management with full CRUD operations.
-- Fuel tracking with refueling history.
+- Fuel tracking and refueling history.
 - Vehicle maintenance and repair management.
 - Automatic vehicle mileage updates.
 - Fuel and maintenance expense statistics.
 - Average fuel consumption calculations.
 - Recorded mileage statistics.
 - Maintenance reminders based on date and mileage.
-- Upcoming, due soon and overdue reminder statuses.
 - National Bank of Ukraine currency exchange API integration.
 - Currency conversion from UAH to USD and EUR.
-- API key authentication using the X-API-Key header.
+- API key authentication.
 - Automatic Git commit hash retrieval.
 - Application version endpoint.
 - Database connectivity health check.
-- Automatic Swagger and OpenAPI documentation.
+- Swagger and OpenAPI documentation.
 
 ### Security
 
-- Secure API key configuration using environment variables.
+- API key configuration using environment variables.
 - Constant-time API key comparison.
 - HTTP 401 responses for invalid or missing API keys.
 - Exclusion of sensitive files from version control.

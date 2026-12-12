@@ -1,7 +1,7 @@
 
 # AutoTracker
 
-![Version](https://img.shields.io/badge/version-0.2.0-blue)
+![Version](https://img.shields.io/badge/version-0.3.0-blue)
 ![Python](https://img.shields.io/badge/Python-3.14-blue)
 ![FastAPI](https://img.shields.io/badge/FastAPI-REST_API-green)
 ![Database](https://img.shields.io/badge/Database-SQLite-lightgrey)
@@ -10,7 +10,7 @@ AutoTracker is a Python-based application for tracking vehicle maintenance, fuel
 
 ## Current version
 
-0.2.0 - Core API Release
+0.3.0 - Security and Monitoring
 
 ## Implemented features
 
@@ -26,6 +26,10 @@ AutoTracker is a Python-based application for tracking vehicle maintenance, fuel
 - API key authentication.
 - Automatic Git version retrieval.
 - Database health monitoring.
+- API rate limiting.
+- HTTP request logging.
+- Automatic log rotation.
+- Request processing time measurement.
 - Swagger and OpenAPI documentation.
 
 ## Technology stack
@@ -41,7 +45,7 @@ AutoTracker is a Python-based application for tracking vehicle maintenance, fuel
 
 ## API overview
 
-The application currently provides 21 main API endpoints.
+The application provides 21 main API endpoints.
 
 | Category | Endpoints |
 |---|---:|
@@ -66,6 +70,35 @@ The application currently provides 21 main API endpoints.
 Protected endpoints require a valid API key in the X-API-Key HTTP header.
 
 API keys are stored in a local environment configuration file and are not included in the repository.
+
+## Rate limiting
+
+Protected endpoints are limited to 60 requests per minute per API key by default.
+
+The limit is configurable using RATE_LIMIT_PER_MINUTE.
+
+When the limit is exceeded, the API returns HTTP 429 Too Many Requests with a Retry-After response header.
+
+Rate limit counters are stored in memory and reset when the server restarts. The current implementation uses a single Uvicorn worker.
+
+## Request logging
+
+HTTP requests are logged to:
+
+    logs/access.log
+
+The application access log includes:
+
+- Request date and time.
+- Client IP address.
+- HTTP method.
+- Request path.
+- Response status code.
+- Processing duration in milliseconds.
+
+Log files are rotated automatically.
+
+Authentication headers and request bodies are not recorded by the application logging middleware.
 
 ## Local installation
 
@@ -99,13 +132,13 @@ http://127.0.0.1:8000/openapi.json
 
 ## Roadmap
 
-- Request rate limiting.
-- Request logging.
 - Web-based user interface.
+- Frontend integration with REST API.
 - Automated testing.
 - Ubuntu Server deployment.
 - Nginx reverse proxy.
 - HTTPS configuration.
+- Final project documentation.
 
 ## Changelog
 
