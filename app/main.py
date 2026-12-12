@@ -6,6 +6,9 @@ from fastapi import Depends, FastAPI
 from app import models
 from app.config import settings
 from app.database import Base, engine
+from app.middleware.request_logging import (
+    RequestLoggingMiddleware,
+)
 from app.routers import (
     cars,
     fuel,
@@ -35,6 +38,9 @@ app = FastAPI(
     debug=settings.debug,
     lifespan=lifespan,
 )
+
+
+app.add_middleware(RequestLoggingMiddleware)
 
 
 app.include_router(cars.router)
