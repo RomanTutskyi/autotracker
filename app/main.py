@@ -6,6 +6,7 @@ from fastapi import Depends, FastAPI
 from app import models
 from app.config import settings
 from app.database import Base, engine
+from app.routers import cars
 from app.security import verify_api_key
 
 
@@ -26,6 +27,9 @@ app = FastAPI(
     debug=settings.debug,
     lifespan=lifespan,
 )
+
+
+app.include_router(cars.router)
 
 
 @app.get("/", tags=["System"])
