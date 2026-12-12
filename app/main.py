@@ -1,7 +1,18 @@
 
+from contextlib import asynccontextmanager
+
 from fastapi import FastAPI
 
+from app import models
 from app.config import settings
+from app.database import Base, engine
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    Base.metadata.create_all(bind=engine)
+    yield
+    engine.dispose()
 
 
 app = FastAPI(
@@ -12,6 +23,7 @@ app = FastAPI(
     ),
     version=settings.app_version,
     debug=settings.debug,
+    lifespan=lifespan,
 )
 
 
