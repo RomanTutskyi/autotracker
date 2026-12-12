@@ -1,10 +1,12 @@
 
+import hashlib
 import secrets
 
 from fastapi import Depends, HTTPException, status
 from fastapi.security import APIKeyHeader
 
 from app.config import settings
+from app.services.rate_limit import rate_limiter
 
 
 api_key_header = APIKeyHeader(
@@ -27,5 +29,11 @@ def verify_api_key(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Missing or invalid API key",
         )
+
+    key_hash = hashlib.sha256(
+        api_key.encode("utf-8")
+    ).hexdigest()
+
+    rate_limiter.check(key_hash)
 
     return api_key
