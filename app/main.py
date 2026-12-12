@@ -6,7 +6,13 @@ from fastapi import Depends, FastAPI
 from app import models
 from app.config import settings
 from app.database import Base, engine
-from app.routers import cars, fuel, maintenance, statistics
+from app.routers import (
+    cars,
+    fuel,
+    maintenance,
+    statistics,
+    reminders,
+)
 from app.security import verify_api_key
 
 
@@ -33,6 +39,7 @@ app.include_router(cars.router)
 app.include_router(fuel.router)
 app.include_router(maintenance.router)
 app.include_router(statistics.router)
+app.include_router(reminders.router)
 
 
 @app.get("/", tags=["System"])
