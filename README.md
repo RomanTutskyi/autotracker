@@ -1,7 +1,7 @@
 
 # AutoTracker
 
-![Version](https://img.shields.io/badge/version-1.0.0-blue)
+![Version](https://img.shields.io/badge/version-1.0.1-blue)
 ![Python](https://img.shields.io/badge/Python-3.14-blue)
 ![FastAPI](https://img.shields.io/badge/FastAPI-REST_API-green)
 ![Database](https://img.shields.io/badge/Database-SQLite-lightgrey)
@@ -10,7 +10,7 @@ AutoTracker is a Python-based application for tracking vehicle maintenance, fuel
 
 ## Current version
 
-1.0.0 - Final Release
+1.0.1 - Final Release
 
 ## Implemented features
 
@@ -152,7 +152,7 @@ Run the automated test suite:
 
     python -m pytest tests/ -v
 
-The project includes 36 automated tests covering:
+The project includes 39 automated tests covering:
 
 - API authentication.
 - Vehicle, fuel and maintenance CRUD operations.
@@ -221,7 +221,7 @@ Deployment configuration files:
 ## Final project results
 
 - 21 main REST API endpoints.
-- 36 successful automated tests.
+- 39 successful automated tests.
 - Responsive Ukrainian-language web interface.
 - API key authentication.
 - API rate limiting and request logging.
@@ -241,4 +241,21 @@ Group: KISK-11
 
 ## Project status
 
-Completed - version 1.0.0.
+Completed - version 1.0.1.
+
+## Dedicated API subdomain
+
+- API: https://api.roman-tutskyi.politechlinux.webuniverseua.com/autotracker/
+- Swagger: https://api.roman-tutskyi.politechlinux.webuniverseua.com/autotracker/docs
+- Health: https://api.roman-tutskyi.politechlinux.webuniverseua.com/autotracker/health
+- Version: https://api.roman-tutskyi.politechlinux.webuniverseua.com/autotracker/version
+
+The existing web interface and laboratory services remain available.
+
+Request logs include timestamps, client IP addresses, API key
+fingerprints, HTTP methods, endpoints, status codes and processing times.
+Raw API keys are never written to the access log.
+
+API reverse proxy configuration:
+deployment/nginx-api.conf
+

@@ -5,6 +5,25 @@ All notable changes to AutoTracker will be documented in this file.
 
 The project follows Semantic Versioning.
 
+## [1.0.1] - API Routing and Audit Improvements
+
+### Added
+
+- Dedicated API access through the existing api subdomain.
+- SHA-256 API key fingerprints in HTTP request logs.
+- Three automated request logging tests.
+- API subdomain Nginx configuration.
+
+### Improved
+
+- Request auditability without exposing secret API keys.
+- Compatibility with existing laboratory services.
+- Deployment documentation.
+
+### Testing
+
+- All 39 automated tests passed.
+
 ## [1.0.0] - Final Release
 
 ### Added
