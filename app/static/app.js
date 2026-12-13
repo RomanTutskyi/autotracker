@@ -1,5 +1,8 @@
 
 const $ = id => document.getElementById(id);
+const API_BASE = window.location.pathname.startsWith("/autotracker/")
+    ? "/autotracker"
+    : "";
 
 let apiKey = "";
 let currentPage = "dashboard";
@@ -61,7 +64,7 @@ async function api(path, options = {}) {
         headers["Content-Type"] = "application/json";
     }
 
-    const response = await fetch(path, {
+    const response = await fetch(`${API_BASE}${path}`, {
         ...options,
         headers
     });
@@ -97,7 +100,7 @@ async function api(path, options = {}) {
 
 async function loadVersion() {
     try {
-        const response = await fetch("/version");
+        const response = await fetch(`${API_BASE}/version`);
         if (!response.ok) throw new Error();
 
         const data = await response.json();

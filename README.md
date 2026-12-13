@@ -1,7 +1,7 @@
 
 # AutoTracker
 
-![Version](https://img.shields.io/badge/version-0.5.0-blue)
+![Version](https://img.shields.io/badge/version-1.0.0-blue)
 ![Python](https://img.shields.io/badge/Python-3.14-blue)
 ![FastAPI](https://img.shields.io/badge/FastAPI-REST_API-green)
 ![Database](https://img.shields.io/badge/Database-SQLite-lightgrey)
@@ -10,7 +10,7 @@ AutoTracker is a Python-based application for tracking vehicle maintenance, fuel
 
 ## Current version
 
-0.5.0 - Testing and Deployment
+1.0.0 - Final Release
 
 ## Implemented features
 
@@ -186,17 +186,48 @@ Check service status:
     systemctl status autotracker
 
 The backend listens on 127.0.0.1:8000.
-Public HTTPS access will be configured in the final release.
+Public HTTPS access is provided by Nginx.
 
-## Roadmap
+## Production deployment
 
+AutoTracker is deployed on DigitalOcean Ubuntu Server.
 
+### Public addresses
 
+- Dashboard: https://roman-tutskyi.politechlinux.webuniverseua.com/autotracker/
+- Swagger: https://roman-tutskyi.politechlinux.webuniverseua.com/autotracker/docs
+- Health: https://roman-tutskyi.politechlinux.webuniverseua.com/autotracker/health
+- Version: https://roman-tutskyi.politechlinux.webuniverseua.com/autotracker/version
 
+### Infrastructure
 
+- Ubuntu 24.04 LTS.
 - Nginx reverse proxy.
-- HTTPS configuration.
-- Final project documentation.
+- HTTPS with Let's Encrypt certificate.
+- Uvicorn with a single worker.
+- Systemd automatic startup.
+- Dedicated unprivileged system user.
+- SQLite database.
+- 1 GB swap space.
+
+The application is hosted under the /autotracker/ path
+without replacing existing websites and API services.
+
+Deployment configuration files:
+
+- deployment/autotracker.service
+- deployment/nginx.conf
+
+## Final project results
+
+- 21 main REST API endpoints.
+- 36 successful automated tests.
+- Responsive Ukrainian-language web interface.
+- API key authentication.
+- API rate limiting and request logging.
+- External NBU API integration.
+- Automatic Git version retrieval.
+- Public HTTPS deployment.
 
 ## Changelog
 
@@ -210,4 +241,4 @@ Group: KISK-11
 
 ## Project status
 
-Under active development.
+Completed - version 1.0.0.

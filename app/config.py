@@ -7,7 +7,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 class Settings(BaseSettings):
     app_name: str = "AutoTracker API"
-    app_version: str = "0.5.0"
+    app_version: str = "1.0.0"
     api_key: SecretStr
     database_url: str = "sqlite:///./autotracker.db"
     rate_limit_per_minute: int = Field(default=60, ge=1)

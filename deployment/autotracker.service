@@ -9,7 +9,7 @@ User=autotracker
 Group=autotracker
 WorkingDirectory=/opt/autotracker/app
 EnvironmentFile=/opt/autotracker/app/.env
-ExecStart=/opt/autotracker/app/.venv/bin/python -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --workers 1
+ExecStart=/opt/autotracker/app/.venv/bin/python -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --workers 1 --root-path /autotracker
 Restart=on-failure
 RestartSec=5
 Environment=PYTHONUNBUFFERED=1

@@ -5,6 +5,27 @@ All notable changes to AutoTracker will be documented in this file.
 
 The project follows Semantic Versioning.
 
+## [1.0.0] - Final Release
+
+### Added
+
+- Production deployment through Nginx reverse proxy.
+- Public HTTPS access using an existing domain.
+- Support for the /autotracker/ URL prefix.
+- Reverse proxy configuration in the repository.
+- Swagger support behind Nginx.
+- Final deployment documentation.
+
+### Improved
+
+- Frontend compatibility with local and production environments.
+- Systemd configuration for reverse proxy deployment.
+- Compatibility with existing websites and API services.
+
+### Testing
+
+- All 36 automated tests passed before the final release.
+
 ## [0.5.0] - Testing and Deployment
 
 ### Added
