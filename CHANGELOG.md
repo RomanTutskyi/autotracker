@@ -5,6 +5,20 @@ All notable changes to AutoTracker will be documented in this file.
 
 The project follows Semantic Versioning.
 
+## [0.5.0] - Testing and Deployment
+
+### Added
+
+- 36 automated tests using Pytest.
+- Isolated in-memory SQLite test database.
+- Mocked external NBU API responses.
+- Automated validation of rate limiting and API errors.
+- Ubuntu Server deployment on DigitalOcean.
+- Dedicated application system user.
+- Systemd service configuration.
+- Automatic application startup and restart on failure.
+- Deployment and testing documentation.
+
 ## [0.4.0] - Web Interface Release
 
 ### Added

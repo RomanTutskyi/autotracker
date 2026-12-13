@@ -1,7 +1,7 @@
 
 # AutoTracker
 
-![Version](https://img.shields.io/badge/version-0.4.0-blue)
+![Version](https://img.shields.io/badge/version-0.5.0-blue)
 ![Python](https://img.shields.io/badge/Python-3.14-blue)
 ![FastAPI](https://img.shields.io/badge/FastAPI-REST_API-green)
 ![Database](https://img.shields.io/badge/Database-SQLite-lightgrey)
@@ -10,7 +10,7 @@ AutoTracker is a Python-based application for tracking vehicle maintenance, fuel
 
 ## Current version
 
-0.4.0 - Web Interface Release
+0.5.0 - Testing and Deployment
 
 ## Implemented features
 
@@ -146,12 +146,54 @@ Features:
 
 The API key is stored only in the active page memory.
 
+## Automated testing
+
+Run the automated test suite:
+
+    python -m pytest tests/ -v
+
+The project includes 36 automated tests covering:
+
+- API authentication.
+- Vehicle, fuel and maintenance CRUD operations.
+- Statistics and maintenance reminders.
+- Currency conversion and external API failures.
+- API rate limiting.
+- Web interface and system endpoints.
+
+Tests use an isolated in-memory SQLite database.
+
+## Ubuntu Server deployment
+
+The application is deployed on a DigitalOcean Droplet
+running Ubuntu 24.04 LTS.
+
+Deployment configuration:
+
+- Python 3.12 virtual environment.
+- Dedicated unprivileged autotracker user.
+- Uvicorn with a single worker.
+- Systemd service with automatic startup.
+- SQLite database.
+- 1 GB swap space.
+
+The Systemd configuration is available in:
+
+    deployment/autotracker.service
+
+Check service status:
+
+    systemctl status autotracker
+
+The backend listens on 127.0.0.1:8000.
+Public HTTPS access will be configured in the final release.
+
 ## Roadmap
 
 
 
-- Automated testing.
-- Ubuntu Server deployment.
+
+
 - Nginx reverse proxy.
 - HTTPS configuration.
 - Final project documentation.
